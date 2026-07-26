@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 NCERT Mathematics — Interactive Fill in the Blanks Quiz</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent: #3182ce;
+            --bg-light: #f7fafc;
+            --card-bg: #ffffff;
+            --text-dark: #2d3748;
+            --border: #cbd5e0;
+            --success: #38a169;
+            --danger: #e53e3e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .chapter-nav {
+            background: #edf2f7;
+            padding: 10px 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 6px 14px;
+            margin-right: 8px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .chapter-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            overflow: hidden;
+            scroll-margin-top: 80px;
+        }
+
+        .chapter-header {
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-header h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .score-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .question-box {
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-box:last-of-type {
+            border-bottom: none;
+        }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #ebf8ff;
+            color: var(--secondary);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .q-text {
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 12px;
+        }
+
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+
+        .fill-input {
+            padding: 6px 10px;
+            border: 2px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            width: 140px;
+            margin: 0 4px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .fill-input:focus {
+            border-color: var(--accent);
+        }
+
+        .fill-input.correct {
+            border-color: var(--success);
+            background-color: #f0fff4;
+            color: var(--success);
+        }
+
+        .fill-input.incorrect {
+            border-color: var(--danger);
+            background-color: #fff5f5;
+            color: var(--danger);
+        }
+
+        .feedback-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .feedback-text.correct {
+            color: var(--success);
+            display: block;
+        }
+
+        .feedback-text.incorrect {
+            color: var(--danger);
+            display: block;
+        }
+
+        .chapter-footer {
+            background: #f7fafc;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-check-chapter {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-check-chapter:hover {
+            background: var(--primary);
+        }
+
+        .btn-reset-chapter {
+            background: #edf2f7;
+            color: #4a5568;
+            border: 1px solid #cbd5e0;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #718096;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>CBSE Class 10 NCERT Mathematics — Fill in the Blanks Quiz</h1>
+    </div>
+
+    <div class="chapter-nav">
+        <a class="chip" href="#ch1">Ch 1: Real Numbers</a>
+        <a class="chip" href="#ch2">Ch 2: Polynomials</a>
+        <a class="chip" href="#ch3">Ch 3: Linear Equations</a>
+        <a class="chip" href="#ch4">Ch 4: Quadratics</a>
+        <a class="chip" href="#ch5">Ch 5: AP</a>
+        <a class="chip" href="#ch6">Ch 6: Triangles</a>
+        <a class="chip" href="#ch7">Ch 7: Coordinate Geo</a>
+        <a class="chip" href="#ch8">Ch 8: Trigonometry</a>
+        <a class="chip" href="#ch9">Ch 9: Applications of Trig</a>
+        <a class="chip" href="#ch10">Ch 10: Circles</a>
+        <a class="chip" href="#ch11">Ch 11: Areas & Circles</a>
+        <a class="chip" href="#ch12">Ch 12: Surface Areas</a>
+        <a class="chip" href="#ch13">Ch 13: Statistics</a>
+        <a class="chip" href="#ch14">Ch 14: Probability</a>
+    </div>
+
+    <div class="container">
+
+        <!-- CHAPTER 1 -->
+        <div class="chapter-card" id="ch1">
+            <div class="chapter-header">
+                <h2>Chapter 1: Real Numbers</h2>
+                <span class="score-badge" id="score_ch1">Score: - / 5</span>
+            </div>
+            
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    If <span class="math">a = x<sup>3</sup>y<sup>2</sup></span> and <span class="math">b = xy<sup>3</sup></span>, then <span class="math">HCF(a, b)</span> = 
+                    <input type="text" class="fill-input" id="q1_1" data-ans="xy^2" placeholder="e.g. xy^2"> 
+                    and <span class="math">LCM(a, b)</span> = 
+                    <input type="text" class="fill-input" id="q1_1_2" data-ans="x^3y^3" placeholder="e.g. x^3y^3">.
+                </div>
+                <div class="feedback-text" id="fb1_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    The number <span class="math">&radic;2</span> is proven to be an 
+                    <input type="text" class="fill-input" id="q1_2" data-ans="irrational" placeholder="rational/irrational"> 
+                    number using the method of contradiction.
+                </div>
+                <div class="feedback-text" id="fb1_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    The LCM of 12, 15, and 21 is equal to 
+                    <input type="text" class="fill-input" id="q1_3" data-ans="420" placeholder="e.g. 420">, 
+                    and the HCF &times; LCM relation <input type="text" class="fill-input" id="q1_3_2" data-ans="does not" placeholder="does / does not"> hold for 3 numbers.
+                </div>
+                <div class="feedback-text" id="fb1_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    For 420 Kaju and 130 Badam burfis, the maximum number of burfis per stack is 
+                    <input type="text" class="fill-input" id="q1_4_1" data-ans="10" placeholder="e.g. 10">, 
+                    and the total number of stacks formed is 
+                    <input type="text" class="fill-input" id="q1_4_2" data-ans="55" placeholder="e.g. 55">.
+                </div>
+                <div class="feedback-text" id="fb1_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    The difference of a rational number and an irrational number is always 
+                    <input type="text" class="fill-input" id="q1_5" data-ans="irrational" placeholder="rational/irrational">.
+                </div>
+                <div class="feedback-text" id="fb1_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch1')">Reset Chapter 1</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch1')">Check Chapter 1 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 2 -->
+        <div class="chapter-card" id="ch2">
+            <div class="chapter-header">
+                <h2>Chapter 2: Polynomials</h2>
+                <span class="score-badge" id="score_ch2">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    If one zero of <span class="math">p(x) = (k &minus; 1)x<sup>2</sup> + kx + 1</span> is <span class="math">&minus;3</span>, then <span class="math">k</span> = 
+                    <input type="text" class="fill-input" id="q2_1" data-ans="4/3" placeholder="e.g. 4/3">.
+                </div>
+                <div class="feedback-text" id="fb2_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    The zeroes of <span class="math">p(x) = 4s<sup>2</sup> &minus; 4s + 1</span> are both equal to 
+                    <input type="text" class="fill-input" id="q2_2" data-ans="1/2" placeholder="e.g. 1/2">.
+                </div>
+                <div class="feedback-text" id="fb2_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">&alpha;, &beta;</span> are zeroes of <span class="math">2x<sup>2</sup> &minus; 5x + 7</span>, the sum of new zeroes <span class="math">(2&alpha;+3&beta;) + (3&alpha;+2&beta;)</span> is 
+                    <input type="text" class="fill-input" id="q2_3" data-ans="25/2" placeholder="e.g. 25/2">.
+                </div>
+                <div class="feedback-text" id="fb2_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    For <span class="math">f(x) = x<sup>2</sup> &minus; p(x + 1) &minus; c</span>, the expression <span class="math">(&alpha;+1)(&beta;+1)</span> equals 
+                    <input type="text" class="fill-input" id="q2_4" data-ans="1-c" placeholder="e.g. 1-c">.
+                </div>
+                <div class="feedback-text" id="fb2_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">(&alpha; &minus; &beta;)<sup>2</sup> = 144</span> for <span class="math">f(x) = x<sup>2</sup> + px + 45</span>, the magnitude of <span class="math">p</span> is 
+                    <input type="text" class="fill-input" id="q2_5" data-ans="18" placeholder="e.g. 18">.
+                </div>
+                <div class="feedback-text" id="fb2_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch2')">Reset Chapter 2</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch2')">Check Chapter 2 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 3 -->
+        <div class="chapter-card" id="ch3">
+            <div class="chapter-header">
+                <h2>Chapter 3: Pair of Linear Equations in Two Variables</h2>
+                <span class="score-badge" id="score_ch3">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    For infinitely many solutions in <span class="math">2x + 3y = 7</span> and <span class="math">(k+1)x + (2k&minus;1)y = 4k+1</span>, <span class="math">k</span> = 
+                    <input type="text" class="fill-input" id="q3_1" data-ans="5" placeholder="e.g. 5">.
+                </div>
+                <div class="feedback-text" id="fb3_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    Solving <span class="math">217x + 131y = 913</span> and <span class="math">131x + 217y = 827</span> yields <span class="math">x</span> = 
+                    <input type="text" class="fill-input" id="q3_2_1" data-ans="3" placeholder="x = 3"> and <span class="math">y</span> = 
+                    <input type="text" class="fill-input" id="q3_2_2" data-ans="2" placeholder="y = 2">.
+                </div>
+                <div class="feedback-text" id="fb3_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    Nuri's present age is <input type="text" class="fill-input" id="q3_3_1" data-ans="50" placeholder="e.g. 50"> years and Sonu's present age is <input type="text" class="fill-input" id="q3_3_2" data-ans="20" placeholder="e.g. 20"> years.
+                </div>
+                <div class="feedback-text" id="fb3_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    The two possible 2-digit numbers satisfying the given condition are 
+                    <input type="text" class="fill-input" id="q3_4_1" data-ans="42" placeholder="e.g. 42"> and 
+                    <input type="text" class="fill-input" id="q3_4_2" data-ans="24" placeholder="e.g. 24">.
+                </div>
+                <div class="feedback-text" id="fb3_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    The area of the triangle formed by lines <span class="math">2x &minus; y = 2</span> and <span class="math">4x &minus; y = 4</span> with the y-axis is 
+                    <input type="text" class="fill-input" id="q3_5" data-ans="1" placeholder="e.g. 1"> sq. unit.
+                </div>
+                <div class="feedback-text" id="fb3_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch3')">Reset Chapter 3</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch3')">Check Chapter 3 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 4 -->
+        <div class="chapter-card" id="ch4">
+            <div class="chapter-header">
+                <h2>Chapter 4: Quadratic Equations</h2>
+                <span class="score-badge" id="score_ch4">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    For equal real roots in <span class="math">kx(x &minus; 2) + 6 = 0</span>, the non-zero value of <span class="math">k</span> = 
+                    <input type="text" class="fill-input" id="q4_1" data-ans="6" placeholder="e.g. 6">.
+                </div>
+                <div class="feedback-text" id="fb4_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    One of the roots of <span class="math">&radic;3 x<sup>2</sup> + 10x + 7&radic;3 = 0</span> is <span class="math">&minus;&radic;3</span> and the other root is 
+                    <input type="text" class="fill-input" id="q4_2" data-ans="-7/\sqrt{3}" placeholder="e.g. -7/\sqrt{3}">.
+                </div>
+                <div class="feedback-text" id="fb4_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    The roots of <span class="math">ab x<sup>2</sup> + (b<sup>2</sup> &minus; ac) x &minus; bc = 0</span> are <span class="math">&minus;b/a</span> and 
+                    <input type="text" class="fill-input" id="q4_3" data-ans="c/b" placeholder="e.g. c/b">.
+                </div>
+                <div class="feedback-text" id="fb4_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    The roots of <span class="math">1/(x+4) &minus; 1/(x&minus;7) = 11/30</span> are 
+                    <input type="text" class="fill-input" id="q4_4_1" data-ans="1" placeholder="e.g. 1"> and 
+                    <input type="text" class="fill-input" id="q4_4_2" data-ans="2" placeholder="e.g. 2">.
+                </div>
+                <div class="feedback-text" id="fb4_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    The speed of the stream in the motorboat problem is equal to 
+                    <input type="text" class="fill-input" id="q4_5" data-ans="6" placeholder="e.g. 6"> km/h.
+                </div>
+                <div class="feedback-text" id="fb4_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch4')">Reset Chapter 4</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch4')">Check Chapter 4 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 5 -->
+        <div class="chapter-card" id="ch5">
+            <div class="chapter-header">
+                <h2>Chapter 5: Arithmetic Progressions</h2>
+                <span class="score-badge" id="score_ch5">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    The 11th term from the end of the AP 10, 7, 4, ..., -62 is 
+                    <input type="text" class="fill-input" id="q5_1" data-ans="-32" placeholder="e.g. -32">.
+                </div>
+                <div class="feedback-text" id="fb5_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">S<sub>n</sub> = 3n<sup>2</sup> + 5n</span>, the 15th term of the AP is 
+                    <input type="text" class="fill-input" id="q5_2" data-ans="92" placeholder="e.g. 92">.
+                </div>
+                <div class="feedback-text" id="fb5_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    The sum of all three-digit natural numbers divisible by 7 is 
+                    <input type="text" class="fill-input" id="q5_3" data-ans="70336" placeholder="e.g. 70336">.
+                </div>
+                <div class="feedback-text" id="fb5_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">a<sub>m</sub> = 1/n</span> and <span class="math">a<sub>n</sub> = 1/m</span>, the <span class="math">(mn)<sup>th</sup></span> term equals 
+                    <input type="text" class="fill-input" id="q5_4" data-ans="1" placeholder="e.g. 1">.
+                </div>
+                <div class="feedback-text" id="fb5_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    Total delay penalty for 30 days is ₹
+                    <input type="text" class="fill-input" id="q5_5" data-ans="27750" placeholder="e.g. 27750">.
+                </div>
+                <div class="feedback-text" id="fb5_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch5')">Reset Chapter 5</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch5')">Check Chapter 5 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 6 -->
+        <div class="chapter-card" id="ch6">
+            <div class="chapter-header">
+                <h2>Chapter 6: Triangles</h2>
+                <span class="score-badge" id="score_ch6">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    In <span class="math">&Delta;ABC</span> with <span class="math">DE || BC</span>, if <span class="math">AD = x, DB = x&minus;2, AE = x+2, EC = x&minus;1</span>, then <span class="math">x</span> = 
+                    <input type="text" class="fill-input" id="q6_1" data-ans="4" placeholder="e.g. 4">.
+                </div>
+                <div class="feedback-text" id="fb6_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    A 6 m pole casts a 4 m shadow. A tower casting a 28 m shadow at the same time has a height of 
+                    <input type="text" class="fill-input" id="q6_2" data-ans="42" placeholder="e.g. 42"> m.
+                </div>
+                <div class="feedback-text" id="fb6_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    In trapezium <span class="math">ABCD</span> with <span class="math">AB || DC</span>, the diagonal ratio <span class="math">AO / BO</span> is equal to 
+                    <input type="text" class="fill-input" id="q6_3" data-ans="CO/DO" placeholder="e.g. CO/DO">.
+                </div>
+                <div class="feedback-text" id="fb6_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    A 90 cm tall girl walking at 1.2 m/s away from a 3.6 m lamp-post has a shadow length of 
+                    <input type="text" class="fill-input" id="q6_4" data-ans="1.6" placeholder="e.g. 1.6"> m after 4 seconds.
+                </div>
+                <div class="feedback-text" id="fb6_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">&Delta;ABC ~ &Delta;PQR</span> with medians <span class="math">AD, PM</span>, the sub-triangles <span class="math">&Delta;ABD</span> and <span class="math">&Delta;PQM</span> are similar by 
+                    <input type="text" class="fill-input" id="q6_5" data-ans="SAS" placeholder="AA / SAS / SSS"> similarity criterion.
+                </div>
+                <div class="feedback-text" id="fb6_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch6')">Reset Chapter 6</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch6')">Check Chapter 6 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 7 -->
+        <div class="chapter-card" id="ch7">
+            <div class="chapter-header">
+                <h2>Chapter 7: Coordinate Geometry</h2>
+                <span class="score-badge" id="score_ch7">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    The distance between <span class="math">A(a, b)</span> and <span class="math">B(&minus;a, &minus;b)</span> is equal to 
+                    <input type="text" class="fill-input" id="q7_1" data-ans="2\sqrt{a^2+b^2}" placeholder="e.g. 2\sqrt{a^2+b^2}"> units.
+                </div>
+                <div class="feedback-text" id="fb7_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    The point on the x-axis equidistant from <span class="math">(2, &minus;5)</span> and <span class="math">(&minus;2, 9)</span> is 
+                    (<input type="text" class="fill-input" style="width:60px;" id="q7_2" data-ans="-7" placeholder="-7">, 0).
+                </div>
+                <div class="feedback-text" id="fb7_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    The trisection point closer to <span class="math">(4, &minus;1)</span> for line segment joining <span class="math">(&minus;2, &minus;3)</span> is 
+                    (<input type="text" class="fill-input" style="width:60px;" id="q7_3_1" data-ans="2" placeholder="x">, 
+                    <input type="text" class="fill-input" style="width:70px;" id="q7_3_2" data-ans="-5/3" placeholder="y">).
+                </div>
+                <div class="feedback-text" id="fb7_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    The y-axis divides segment joining <span class="math">(5, &minus;6)</span> and <span class="math">(&minus;1, &minus;4)</span> in the ratio 
+                    <input type="text" class="fill-input" id="q7_4" data-ans="5:1" placeholder="e.g. 5:1">.
+                </div>
+                <div class="feedback-text" id="fb7_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    For parallelogram vertices <span class="math">(1,2), (4,y), (x,6), (3,5)</span>, <span class="math">x</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q7_5_1" data-ans="6" placeholder="x"> and <span class="math">y</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q7_5_2" data-ans="3" placeholder="y">.
+                </div>
+                <div class="feedback-text" id="fb7_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch7')">Reset Chapter 7</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch7')">Check Chapter 7 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 8 -->
+        <div class="chapter-card" id="ch8">
+            <div class="chapter-header">
+                <h2>Chapter 8: Introduction to Trigonometry</h2>
+                <span class="score-badge" id="score_ch8">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    If <span class="math">15 cot A = 8</span>, then <span class="math">sin A</span> = 
+                    <input type="text" class="fill-input" id="q8_1" data-ans="15/17" placeholder="e.g. 15/17">.
+                </div>
+                <div class="feedback-text" id="fb8_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">tan(A+B) = &radic;3</span> and <span class="math">tan(A&minus;B) = 1/&radic;3</span>, angle <span class="math">A</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q8_2_1" data-ans="45" placeholder="deg">° and <span class="math">B</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q8_2_2" data-ans="15" placeholder="deg">°.
+                </div>
+                <div class="feedback-text" id="fb8_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">3 cot A = 4</span>, the simplified value of <span class="math">cos<sup>2</sup>A &minus; sin<sup>2</sup>A</span> is 
+                    <input type="text" class="fill-input" id="q8_3" data-ans="7/25" placeholder="e.g. 7/25">.
+                </div>
+                <div class="feedback-text" id="fb8_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    In <span class="math">(sin A + cosec A)<sup>2</sup> + (cos A + sec A)<sup>2</sup> = k + tan<sup>2</sup>A + cot<sup>2</sup>A</span>, the numerical constant <span class="math">k</span> = 
+                    <input type="text" class="fill-input" id="q8_4" data-ans="7" placeholder="e.g. 7">.
+                </div>
+                <div class="feedback-text" id="fb8_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    The expression <span class="math">tan &theta; / (1 &minus; cot &theta;) + cot &theta; / (1 &minus; tan &theta;)</span> simplifies to <span class="math">1 + </span>
+                    <input type="text" class="fill-input" id="q8_5" data-ans="sec	heta cosec	heta" placeholder="e.g. sec	heta cosec	heta">.
+                </div>
+                <div class="feedback-text" id="fb8_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch8')">Reset Chapter 8</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch8')">Check Chapter 8 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 9 -->
+        <div class="chapter-card" id="ch9">
+            <div class="chapter-header">
+                <h2>Chapter 9: Some Applications of Trigonometry</h2>
+                <span class="score-badge" id="score_ch9">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    A 6 m pole casting a <span class="math">2&radic;3 m</span> shadow has a sun elevation angle of 
+                    <input type="text" class="fill-input" style="width:60px;" id="q9_1" data-ans="60" placeholder="deg">°.
+                </div>
+                <div class="feedback-text" id="fb9_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    A 20 m rope tied at 30° elevation supports a vertical pole of height 
+                    <input type="text" class="fill-input" id="q9_2" data-ans="10" placeholder="e.g. 10"> m.
+                </div>
+                <div class="feedback-text" id="fb9_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    A broken tree touching ground at 30° at an 8 m distance has an exact total height of 
+                    <input type="text" class="fill-input" id="q9_3" data-ans="8\sqrt{3}" placeholder="e.g. 8\sqrt{3}"> m.
+                </div>
+                <div class="feedback-text" id="fb9_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    From a 7 m building, cable tower top elevation is 60° and foot depression is 45°. Tower height = 7(1 + 
+                    <input type="text" class="fill-input" style="width:80px;" id="q9_4" data-ans="\sqrt{3}" placeholder="\sqrt{3}">) m.
+                </div>
+                <div class="feedback-text" id="fb9_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    For a 75 m lighthouse with ship depression angles 30° and 45°, the distance between ships = 75(
+                    <input type="text" class="fill-input" style="width:100px;" id="q9_5" data-ans="\sqrt{3}-1" placeholder="\sqrt{3}-1">) m.
+                </div>
+                <div class="feedback-text" id="fb9_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch9')">Reset Chapter 9</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch9')">Check Chapter 9 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 10 -->
+        <div class="chapter-card" id="ch10">
+            <div class="chapter-header">
+                <h2>Chapter 10: Circles</h2>
+                <span class="score-badge" id="score_ch10">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    If distance OP = 13 cm and radius r = 5 cm, the length of the tangent is 
+                    <input type="text" class="fill-input" id="q10_1" data-ans="12" placeholder="e.g. 12"> cm.
+                </div>
+                <div class="feedback-text" id="fb10_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    If <span class="math">&ang;POQ = 110&deg;</span> between radius contacts, the angle <span class="math">&ang;PTQ</span> between external tangents = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q10_2" data-ans="70" placeholder="deg">°.
+                </div>
+                <div class="feedback-text" id="fb10_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    For quadrilateral ABCD circumscribing a circle, <span class="math">AB + CD</span> is equal to <span class="math">AD + </span>
+                    <input type="text" class="fill-input" id="q10_3" data-ans="BC" placeholder="e.g. BC">.
+                </div>
+                <div class="feedback-text" id="fb10_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    The angle between two tangents from an external point and the central angle are 
+                    <input type="text" class="fill-input" id="q10_4" data-ans="supplementary" placeholder="complementary/supplementary">.
+                </div>
+                <div class="feedback-text" id="fb10_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    For <span class="math">&Delta;ABC</span> circumscribing r=4cm circle with base segments 8 cm and 6 cm, side <span class="math">AB</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q10_5_1" data-ans="15" placeholder="15"> cm and <span class="math">AC</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q10_5_2" data-ans="13" placeholder="13"> cm.
+                </div>
+                <div class="feedback-text" id="fb10_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch10')">Reset Chapter 10</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch10')">Check Chapter 10 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 11 -->
+        <div class="chapter-card" id="ch11">
+            <div class="chapter-header">
+                <h2>Chapter 11: Areas Related to Circles</h2>
+                <span class="score-badge" id="score_ch11">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    The perimeter of a sector with radius 14 cm and angle 45° is 
+                    <input type="text" class="fill-input" id="q11_1" data-ans="39" placeholder="e.g. 39"> cm.
+                </div>
+                <div class="feedback-text" id="fb11_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    The angle subtended by a minute hand in 5 minutes is 
+                    <input type="text" class="fill-input" style="width:60px;" id="q11_2" data-ans="30" placeholder="deg">°.
+                </div>
+                <div class="feedback-text" id="fb11_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    Two 25 cm wipers sweeping 115° clean a total fraction area of 
+                    <input type="text" class="fill-input" id="q11_3" data-ans="158125/126" placeholder="e.g. 158125/126"> cm².
+                </div>
+                <div class="feedback-text" id="fb11_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    For r=15 cm circle and 60° central angle, area of equilateral triangle = 
+                    <input type="text" class="fill-input" id="q11_4" data-ans="97.3125" placeholder="e.g. 97.3125"> cm².
+                </div>
+                <div class="feedback-text" id="fb11_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    The increase in grazing area when rope length is increased from 5 m to 10 m is 
+                    <input type="text" class="fill-input" id="q11_5" data-ans="58.875" placeholder="e.g. 58.875"> m².
+                </div>
+                <div class="feedback-text" id="fb11_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch11')">Reset Chapter 11</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch11')">Check Chapter 11 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 12 -->
+        <div class="chapter-card" id="ch12">
+            <div class="chapter-header">
+                <h2>Chapter 12: Surface Areas and Volumes</h2>
+                <span class="score-badge" id="score_ch12">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    Surface area of cuboid formed by joining two 64 cm³ cubes end-to-end = 
+                    <input type="text" class="fill-input" id="q12_1" data-ans="160" placeholder="e.g. 160"> cm².
+                </div>
+                <div class="feedback-text" id="fb12_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    Inner surface area of vessel (hemisphere r=7cm, cylinder h=6cm) = 
+                    <input type="text" class="fill-input" id="q12_2" data-ans="572" placeholder="e.g. 572"> cm².
+                </div>
+                <div class="feedback-text" id="fb12_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    Slant height of cone (r=3.5 cm, h=12 cm) mounted on hemisphere = 
+                    <input type="text" class="fill-input" id="q12_3" data-ans="12.5" placeholder="e.g. 12.5"> cm.
+                </div>
+                <div class="feedback-text" id="fb12_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    Total surface area of wooden cylinder scooped out at both ends = 
+                    <input type="text" class="fill-input" id="q12_4" data-ans="374" placeholder="e.g. 374"> cm².
+                </div>
+                <div class="feedback-text" id="fb12_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    Volume of sugar syrup in 45 gulab jamuns at 30% syrup concentration = 
+                    <input type="text" class="fill-input" id="q12_5" data-ans="338" placeholder="approx integer"> cm³.
+                </div>
+                <div class="feedback-text" id="fb12_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch12')">Reset Chapter 12</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch12')">Check Chapter 12 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 13 -->
+        <div class="chapter-card" id="ch13">
+            <div class="chapter-header">
+                <h2>Chapter 13: Statistics</h2>
+                <span class="score-badge" id="score_ch13">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    If Mode = 15 and Mean = 27, Median = 
+                    <input type="text" class="fill-input" id="q13_1" data-ans="23" placeholder="e.g. 23">.
+                </div>
+                <div class="feedback-text" id="fb13_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    Mean of distribution with <span class="math">&Sigma;f<sub>i</sub>x<sub>i</sub> = 995</span> and <span class="math">&Sigma;f<sub>i</sub> = 20</span> is 
+                    <input type="text" class="fill-input" id="q13_2" data-ans="49.75" placeholder="e.g. 49.75">.
+                </div>
+                <div class="feedback-text" id="fb13_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    In patient age data, the modal class is 
+                    <input type="text" class="fill-input" id="q13_3" data-ans="35-45" placeholder="e.g. 35-45">.
+                </div>
+                <div class="feedback-text" id="fb13_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    For 100 policy holders, <span class="math">N/2</span> = 
+                    <input type="text" class="fill-input" id="q13_4" data-ans="50" placeholder="e.g. 50">.
+                </div>
+                <div class="feedback-text" id="fb13_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    For median=525, missing frequency <span class="math">x</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q13_5_1" data-ans="9" placeholder="x"> and <span class="math">y</span> = 
+                    <input type="text" class="fill-input" style="width:60px;" id="q13_5_2" data-ans="26" placeholder="y">.
+                </div>
+                <div class="feedback-text" id="fb13_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch13')">Reset Chapter 13</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch13')">Check Chapter 13 Answers</button>
+            </div>
+        </div>
+
+
+        <!-- CHAPTER 14 -->
+        <div class="chapter-card" id="ch14">
+            <div class="chapter-header">
+                <h2>Chapter 14: Probability</h2>
+                <span class="score-badge" id="score_ch14">Score: - / 5</span>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 1</span><span class="badge">1 Mark</span></div>
+                <div class="q-text">
+                    If <span class="math">P(E) = 0.05</span>, then <span class="math">P(E')</span> = 
+                    <input type="text" class="fill-input" id="q14_1" data-ans="0.95" placeholder="e.g. 0.95">.
+                </div>
+                <div class="feedback-text" id="fb14_1"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 2</span><span class="badge">2 Marks</span></div>
+                <div class="q-text">
+                    In a 52 card deck, <span class="math">P(Red King)</span> = 
+                    <input type="text" class="fill-input" id="q14_2_1" data-ans="1/26" placeholder="1/26"> and <span class="math">P(Face Card)</span> = 
+                    <input type="text" class="fill-input" id="q14_2_2" data-ans="3/13" placeholder="3/13">.
+                </div>
+                <div class="feedback-text" id="fb14_2"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 3</span><span class="badge">3 Marks</span></div>
+                <div class="q-text">
+                    For 90 discs (1 to 90), <span class="math">P(2-digit number)</span> = 
+                    <input type="text" class="fill-input" id="q14_3_1" data-ans="9/10" placeholder="9/10"> and <span class="math">P(Perfect Square)</span> = 
+                    <input type="text" class="fill-input" id="q14_3_2" data-ans="1/10" placeholder="1/10">.
+                </div>
+                <div class="feedback-text" id="fb14_3"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 4</span><span class="badge">4 Marks</span></div>
+                <div class="q-text">
+                    Throwing two dice, <span class="math">P(Sum = 8)</span> = 
+                    <input type="text" class="fill-input" id="q14_4_1" data-ans="5/36" placeholder="5/36"> and <span class="math">P(Sum &le; 12)</span> = 
+                    <input type="text" class="fill-input" id="q14_4_2" data-ans="1" placeholder="1">.
+                </div>
+                <div class="feedback-text" id="fb14_4"></div>
+            </div>
+
+            <div class="question-box">
+                <div class="q-meta"><span>Question 5</span><span class="badge">5 Marks</span></div>
+                <div class="q-text">
+                    In 12 defective and 132 good pens lot, <span class="math">P(Good Pen)</span> = 
+                    <input type="text" class="fill-input" id="q14_5_1" data-ans="11/12" placeholder="11/12">. If 6 defective added, new <span class="math">P(Defective)</span> = 
+                    <input type="text" class="fill-input" id="q14_5_2" data-ans="3/25" placeholder="3/25">.
+                </div>
+                <div class="feedback-text" id="fb14_5"></div>
+            </div>
+
+            <div class="chapter-footer">
+                <button class="btn-reset-chapter" onclick="resetChapter('ch14')">Reset Chapter 14</button>
+                <button class="btn-check-chapter" onclick="checkChapter('ch14')">Check Chapter 14 Answers</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        CBSE Class 10 NCERT Mathematics — Interactive Self-Checking Chapter Worksheets
+    </footer>
+
+    <script>
+        function cleanString(str) {
+            return str.replace(/\s+/g, '').toLowerCase();
+        }
+
+        function checkChapter(chapterId) {
+            var card = document.getElementById(chapterId);
+            var qBoxes = card.querySelectorAll('.question-box');
+            var totalQuestions = qBoxes.length;
+            var correctCount = 0;
+
+            qBoxes.forEach(function(box, index) {
+                var inputs = box.querySelectorAll('.fill-input');
+                var fb = box.querySelector('.feedback-text');
+                var allInputsCorrect = true;
+                var answersList = [];
+
+                inputs.forEach(function(inp) {
+                    var userVal = cleanString(inp.value);
+                    var targetAns = cleanString(inp.getAttribute('data-ans'));
+                    answersList.push(inp.getAttribute('data-ans'));
+
+                    if (userVal === targetAns && userVal !== "") {
+                        inp.classList.remove('incorrect');
+                        inp.classList.add('correct');
+                    } else {
+                        inp.classList.remove('correct');
+                        inp.classList.add('incorrect');
+                        allInputsCorrect = false;
+                    }
+                });
+
+                if (allInputsCorrect) {
+                    correctCount++;
+                    fb.className = "feedback-text correct";
+                    fb.innerHTML = "✓ Correct!";
+                } else {
+                    fb.className = "feedback-text incorrect";
+                    fb.innerHTML = "✗ Incorrect. Expected Answer: <strong>" + answersList.join(", ") + "</strong>";
+                }
+            });
+
+            var scoreBadge = document.getElementById("score_" + chapterId);
+            scoreBadge.innerHTML = "Score: " + correctCount + " / " + totalQuestions;
+            if (correctCount === totalQuestions) {
+                scoreBadge.style.backgroundColor = "#38a169";
+                scoreBadge.style.color = "white";
+            } else {
+                scoreBadge.style.backgroundColor = "#e53e3e";
+                scoreBadge.style.color = "white";
+            }
+        }
+
+        function resetChapter(chapterId) {
+            var card = document.getElementById(chapterId);
+            var inputs = card.querySelectorAll('.fill-input');
+            var fbs = card.querySelectorAll('.feedback-text');
+            var scoreBadge = document.getElementById("score_" + chapterId);
+
+            inputs.forEach(function(inp) {
+                inp.value = "";
+                inp.classList.remove('correct', 'incorrect');
+            });
+
+            fbs.forEach(function(fb) {
+                fb.style.display = "none";
+            });
+
+            scoreBadge.innerHTML = "Score: - / " + card.querySelectorAll('.question-box').length;
+            scoreBadge.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+            scoreBadge.style.color = "white";
+        }
+    </script>
+</body>
+</html>
